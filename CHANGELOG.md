@@ -249,12 +249,12 @@ number because 1.1 was wrong there. The cases, each detailed below:
   built with Apple clang and without OpenMP (see Fixed); the Conda packages
   keep it. NumPy's `emath` namespace provides the complex logarithm, and the
   suite emits no deprecation warnings on NumPy 2.5 and SciPy 1.18.
-- **CI.** The pure-Python suite runs on 3.12-3.14 and the compiled one on
+- **CI.** The pure-Python suite runs on 3.12-3.15 and the compiled one on
   Linux, Windows and macOS (`test.yml`, formerly `test_cython.yml`, split into
   a single `python` job and a Cython-version matrix); the documentation builds
   strictly in CI; `slow.yml` runs the examples weekly as a compiled-backend
   gate (a pure-Python leg measured only how slow uncompiled 2vN/RTD sweeps
-  are); `build_wheels.yml` uses cibuildwheel 4.2 for `cp312`-`cp314`, checks
+  are); `build_wheels.yml` uses cibuildwheel 4.2 for `cp312`-`cp315`, checks
   the tag against `qmeq.__version__`, and publishes from a separate job;
   `publish_conda.yml` is now `release.yml`. `example1c` is reported as a
   skipped example: its 81000-solve stability diagram exceeds any reasonable
@@ -285,6 +285,8 @@ number because 1.1 was wrong there. The cases, each detailed below:
 
 ### Removed
 
+- Intel macOS wheels. GitHub is retiring its Intel macOS runners; on an Intel
+  Mac, build from the sdist or from source.
 - The Sphinx documentation tree and its dependency, CI and packaging paths,
   superseded by MkDocs, and the outdated `README.rst`.
 - The dead build path that reused checked-in C files, with its `--cython`

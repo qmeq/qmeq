@@ -20,7 +20,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-2022, macos-15-intel, macos-14]
+        # Floating labels wherever GitHub offers one, and the same labels as
+        # the cython job in test.yml, so a runner migration shows up there on
+        # an ordinary push before it reaches a release. The runner does not
+        # set wheel compatibility: Linux wheels build in the manylinux
+        # container and cibuildwheel pins the macOS deployment target.
+        # macOS wheels are Apple Silicon only: GitHub is retiring its Intel
+        # macOS runners, and Intel Macs build from the sdist.
+        os: [ubuntu-latest, windows-latest, macos-latest]
 
     steps:
       - uses: actions/checkout@v7
@@ -45,8 +52,8 @@ jobs:
           # OpenMP runtime of its own, and the alternatives all bundle one that
           # is built for the *runner's* macOS version: doing that forced the
           # wheel's deployment target up to match (delocate-wheel refuses to
-          # repair it otherwise), which produced macosx_15_0 Intel wheels that
-          # most Intel Macs cannot install. A serial build keeps the compiled
+          # repair it otherwise), so the wheel would install only on the
+          # runner's macOS release and newer. A serial build keeps the compiled
           # kernels and stays installable on older macOS; `prange` lowers to an
           # ordinary loop and results are unchanged to roundoff. Threaded macOS
           # builds are available from the Conda packages or by building from
@@ -56,7 +63,7 @@ jobs:
           # rather than a silent downgrade to a serial wheel.
           CIBW_ENVIRONMENT_LINUX: "QMEQ_OPENMP=on"
           CIBW_ENVIRONMENT_WINDOWS: "QMEQ_OPENMP=on"
-          CIBW_BUILD: "cp312-* cp313-* cp314-*"
+          CIBW_BUILD: "cp312-* cp313-* cp314-* cp315-*"
           CIBW_SKIP: "*-win32 *-manylinux_i686 *-musllinux_*"
           CIBW_TEST_REQUIRES: pytest
           # Assert the compiled backend before running the suite. The suite

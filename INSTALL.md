@@ -15,9 +15,10 @@ documentation and whose results differ in the cases listed at the top of
   ```
 
 * **pip, from a release.** Every [release][releases] carries compiled wheels
-  for Python 3.12-3.14 on Linux, macOS and Windows, and the source
-  distribution. Download the wheel for your platform and `pip install` it, or
-  build a tag from source (this needs a C compiler; see below):
+  for Python 3.12-3.15 on Linux, Apple Silicon macOS and Windows, and the
+  source distribution. Download the wheel for your platform and `pip install`
+  it, or build a tag from source (this needs a C compiler; see below). On an
+  Intel Mac there is no wheel or Conda package, so build from source:
 
   ```bash
   $ pip install "qmeq @ git+https://github.com/qmeq/qmeq.git@v1.2.0.dev12"

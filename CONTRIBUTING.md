@@ -214,10 +214,10 @@ does not match the version.
 
 Pushing the tag starts two workflows:
 
-- `build_wheels.yml` builds wheels for CPython 3.12-3.14 on Linux, Windows and
-  Intel and Apple Silicon macOS, and the sdist. It tests each after
-  installation and attaches them to the GitHub release. macOS wheels are built
-  without OpenMP so that they install on older macOS releases.
+- `build_wheels.yml` builds wheels for CPython 3.12-3.15 on Linux, Windows and
+  Apple Silicon macOS, and the sdist. It tests each after installation and
+  attaches them to the GitHub release. macOS wheels are built without OpenMP
+  so that they install on older macOS releases.
 - `release.yml` builds the Conda packages from `recipe/`, tests the installed
   packages, and publishes them to the prefix.dev channel `andmai/science`
   through trusted publishing. Pre-release tags build `linux-64` only; final

@@ -43,7 +43,7 @@ jobs:
         run: |
           linux64='{"runner":"ubuntu-24.04","target":"linux-64"}'
           rest='{"runner":"ubuntu-24.04-arm","target":"linux-aarch64"},'
-          rest="$rest"'{"runner":"macos-15","target":"osx-arm64"}'
+          rest="$rest"'{"runner":"macos-latest","target":"osx-arm64"}'
           if [ "$FULL" = "true" ] || { [ "${{ github.event_name }}" = "push" ] \
               && ! printf '%s' "$REF" | grep -Eqi 'dev|rc|[ab][0-9]+$'; }; then
             echo "platforms=[$linux64,$rest]" >> "$GITHUB_OUTPUT"

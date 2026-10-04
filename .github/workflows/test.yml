@@ -18,7 +18,7 @@ jobs:
         # declared support range is actually exercised. This is the cheap job,
         # which is why the version sweep lives here rather than on the compiled
         # matrix below.
-        python-version: ["3.12", "3.13", "3.14"]
+        python-version: ["3.12", "3.13", "3.14", "3.15"]
 
     steps:
       - uses: actions/checkout@v7
@@ -26,6 +26,9 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
+          # Resolves a version that has only release candidates to the latest
+          # one; a final release, once there is one, takes precedence.
+          allow-prereleases: true
 
       - name: Install test dependencies
         # Build isolation is left on here, unlike the cython job below: this
@@ -75,7 +78,7 @@ jobs:
         # One leg per wheel toolchain (GCC, MSVC, Apple clang), so a change to
         # a .pyx or to the OpenMP configuration is exercised against all three
         # on every push instead of only when a release tag is built.
-        os: [ubuntu-latest, windows-latest, macos-14]
+        os: [ubuntu-latest, windows-latest, macos-latest]
         cython: [">=3,<4"]
 
     steps:
