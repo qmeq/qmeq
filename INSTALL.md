@@ -10,18 +10,22 @@ documentation and whose results differ in the cases listed at the top of
   OpenMP-enabled packages for Linux (x86-64, aarch64) and Apple Silicon macOS:
 
   ```bash
-  $ pixi add --channel https://prefix.dev/andmai/science qmeq
-  $ conda install -c https://prefix.dev/andmai/science qmeq
+  # In a pixi workspace with conda-forge enabled:
+  $ pixi workspace channel add https://prefix.dev/andmai/science
+  $ pixi add qmeq
+
+  # With conda:
+  $ conda install -c https://prefix.dev/andmai/science -c conda-forge qmeq
   ```
 
-* **pip, from a release.** Every [release][releases] carries compiled wheels
-  for Python 3.12-3.15 on Linux, Apple Silicon macOS and Windows, and the
-  source distribution. Download the wheel for your platform and `pip install`
-  it, or build a tag from source (this needs a C compiler; see below). On an
-  Intel Mac there is no wheel or Conda package, so build from source:
+* **pip, from a release.** Choose a [release][releases] and download the wheel
+  for your Python version and platform, then install it with `pip install`.
+  The available wheels are listed under **Assets** for each tag. You can
+  also build the source distribution or install directly from the tag
+  (the compiled backend needs a C compiler; see below):
 
   ```bash
-  $ pip install "qmeq @ git+https://github.com/qmeq/qmeq.git@v1.2.0.dev12"
+  $ pip install "qmeq @ git+https://github.com/qmeq/qmeq.git@v1.2.0rc1"
   ```
 
   A project that must reproduce its results should pin a tag like this rather

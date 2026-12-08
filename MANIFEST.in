@@ -1,9 +1,8 @@
-# Root documentation and metadata, listed explicitly. A blanket *.md would
-# also ship the agent guidance and the temporary root development plans, which
-# are repository-workflow documents, not part of a distribution. REFERENCES.md
-# is shipped because source docstrings cite its keys.
+# The source distribution includes the guides linked from the README and
+# the bibliography cited by the docstrings.
 include README.md
 include INSTALL.md
+include CONTRIBUTING.md
 include LICENSE.md
 include AUTHORS.md
 include CHANGELOG.md
@@ -23,6 +22,9 @@ prune docs/docs/notebooks
 # packages.find only collects qmeq*, so examples/ is not an installed package.
 recursive-include examples *
 recursive-exclude examples *.png *.dat *.pyc
+include examples/legacy_tutorials/images/QD_load.png
+include examples/legacy_tutorials/images/RTD_2vN_comp1.png
+include examples/legacy_tutorials/images/dot_transistor.png
 prune examples/.ipynb_checkpoints
 
 # Cython sources and test reference bundles are declared as package-data in

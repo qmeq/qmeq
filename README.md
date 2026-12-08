@@ -31,19 +31,14 @@ QmeQ also provides:
   is used outside its regime; and
 * compiled (Cython) and pure-Python implementations of the same approaches.
 
-Physics disclaimer
-------------------
+Validity of the approximations
+------------------------------
 
-All the methods in QmeQ are approximate so depending on parameter regime they
-**can fail**, and a good knowledge of the method is required whether to trust
-the result or not. For example, the Redfield, 1vN, 2vN and RTD approaches can
-**violate positivity** of the reduced density matrix and lead to **currents
-flowing against the bias**. We still think it is important to have a package
-where a user can duplicate existing calculations, check applicability of
-different methods, or simply discover new kind of physics using different
-approximate master equations. What each approach assumes, where it fails, and
-how to check convergence is collected in
-[the approaches guide](docs/docs/guide/approaches.md).
+The choice of approach depends on the parameter regime. Redfield, 1vN, 2vN
+and RTD can violate positivity of the reduced density matrix and can predict
+currents flowing against the bias outside their regimes of validity. Before
+interpreting a result, check the assumptions and convergence controls for the
+method in the [approaches guide](docs/docs/guide/approaches.md).
 
 Installation
 ------------
@@ -58,11 +53,14 @@ theory notes, the API reference and the internal conventions; see
 [docs/README.md](docs/README.md) to build it. The tutorial notebooks and
 runnable example scripts are in [`examples/`](examples/README.md).
 
-Contributing
-------------
+Maintenance and contributions
+-----------------------------
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the development setup, the rules
-for changing the code, the test gates and the release procedure.
+QmeQ is in maintenance. Contributions cover correctness fixes, compatibility
+with the scientific Python stack, and packaging. For a bug report, include a
+minimal calculation, the QmeQ version, and the output of
+`qmeq.get_backend_status()`. The [contributing guide](CONTRIBUTING.md)
+describes the test and release procedures.
 
 Contributors and provenance
 ---------------------------

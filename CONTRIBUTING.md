@@ -220,9 +220,22 @@ Pushing the tag starts two workflows:
   so that they install on older macOS releases.
 - `release.yml` builds the Conda packages from `recipe/`, tests the installed
   packages, and publishes them to the prefix.dev channel `andmai/science`
-  through trusted publishing. Pre-release tags build `linux-64` only; final
-  tags also build `linux-aarch64` and `osx-arm64`. A manual run with
-  `full-matrix: true` builds every platform for a pre-release.
+  through trusted publishing. Development, alpha and beta tags build
+  `linux-64`. Release candidates and final tags also build `linux-aarch64`
+  and `osx-arm64`. A manual run with `full-matrix: true` builds all three.
+
+Before tagging the candidate, confirm that the `andmai/science` trusted
+publisher on prefix.dev names `qmeq/qmeq` and `.github/workflows/release.yml`.
+For 1.2.0, verify that the candidate's wheels and sdist are downloadable
+from its GitHub prerelease and that the candidate packages are installable
+from the Conda channel on each target platform. Then set the final version,
+update the install example and changelog, and run the checks on that commit
+before tagging it. PyPI and hosted documentation follow separately.
+
+At handoff, the continuing maintainer needs permission to push release tags,
+administer the Conda channel and manage its trusted publisher. Use the
+candidate release to verify that access. Agree on a public route for bug
+reports and who will monitor the weekly example workflow.
 
 A release is ready when:
 

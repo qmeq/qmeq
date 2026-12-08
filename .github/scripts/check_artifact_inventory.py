@@ -25,11 +25,18 @@ import sys
 import tarfile
 import zipfile
 
+NOTEBOOK_IMAGES = (
+    "examples/legacy_tutorials/images/QD_load.png",
+    "examples/legacy_tutorials/images/RTD_2vN_comp1.png",
+    "examples/legacy_tutorials/images/dot_transistor.png",
+)
+
 # (description, pattern) pairs. Patterns match the archive path with the
 # leading distribution directory stripped, so they read like repository paths.
 SDIST_REQUIRED = [
     ("readme", "README.md"),
     ("install guide", "INSTALL.md"),
+    ("contributing guide", "CONTRIBUTING.md"),
     ("licence", "LICENSE.md"),
     ("authors", "AUTHORS.md"),
     ("changelog", "CHANGELOG.md"),
@@ -41,6 +48,7 @@ SDIST_REQUIRED = [
     ("reference bundles", "qmeq/tests/data/*/*.npz"),
     ("reference manifests", "qmeq/tests/data/*/*.json"),
     ("tutorial notebooks", "examples/tutorials/*.ipynb"),
+    *(("notebook illustration", name) for name in NOTEBOOK_IMAGES),
     ("example scripts", "examples/scripts/*.py"),
     ("MkDocs tree", "docs/docs/*.md"),
     ("MkDocs configuration", "docs/mkdocs.yml"),
@@ -49,7 +57,6 @@ SDIST_REQUIRED = [
 SDIST_FORBIDDEN = [
     ("agent guidance", "AGENTS.md"),
     ("agent guidance alias", "CLAUDE.md"),
-    ("development plan", "DEVPLAN.md"),
     ("MkDocs build output", "docs/site/*"),
     ("removed legacy documentation", "legacy_docs/*"),
     ("notebook symlink duplicate", "docs/docs/notebooks/*"),
@@ -94,13 +101,13 @@ def wheel_names(path):
     return [n for n in names if ".dist-info/" not in n]
 
 
-def check(kind, names, required, forbidden):
+def check(kind, names, required, forbidden, allowed=()):
     failures = []
     for description, pattern in required:
         if not any(fnmatch.fnmatch(n, pattern) for n in names):
             failures.append(f"{kind}: missing {description} ({pattern})")
     for description, pattern in forbidden:
-        hits = [n for n in names if fnmatch.fnmatch(n, pattern)]
+        hits = [n for n in names if n not in allowed and fnmatch.fnmatch(n, pattern)]
         if hits:
             shown = ", ".join(sorted(hits)[:4])
             failures.append(f"{kind}: must not ship {description}: {shown}")
@@ -150,7 +157,7 @@ def main():
     failures = []
     for sdist in sdists:
         failures += check(f"sdist {sdist.name}", sdist_names(sdist),
-                          SDIST_REQUIRED, SDIST_FORBIDDEN)
+                          SDIST_REQUIRED, SDIST_FORBIDDEN, allowed=NOTEBOOK_IMAGES)
     for wheel in wheels:
         failures += check(f"wheel {wheel.name}", wheel_names(wheel),
                           WHEEL_REQUIRED, WHEEL_FORBIDDEN)

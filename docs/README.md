@@ -19,6 +19,10 @@ The docstrings are the source of truth for the API.
 
 ## Building
 
+Run the commands below from the repository root. In an unpacked source
+distribution, first run `python -c "import shutil; shutil.copytree('examples', 'docs/docs/notebooks')"`
+to supply the notebook directory that the Git checkout links to `examples/`.
+
 ```bash
 pip install -e ".[docs]"          # mkdocs + mkdocs-material, from pyproject.toml
 mkdocs serve -f docs/mkdocs.yml   # live preview on localhost:8000

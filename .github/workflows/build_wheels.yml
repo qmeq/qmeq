@@ -46,7 +46,7 @@ jobs:
           test "$tag_version" = "$package_version"
 
       - name: Build wheels
-        uses: pypa/cibuildwheel@v4.2.0
+        uses: pypa/cibuildwheel@v4.3.5
         env:
           # macOS wheels are built serially, on purpose. Apple clang has no
           # OpenMP runtime of its own, and the alternatives all bundle one that
@@ -154,11 +154,24 @@ jobs:
           name: sdist
           path: release-assets
 
+      - name: Identify development and release-candidate tags
+        id: version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          if [[ "$TAG" =~ (dev|a|b|rc)[0-9]+$ ]]; then
+            echo 'prerelease=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'prerelease=false' >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Upload the release assets
         uses: svenstaro/upload-release-action@v2
         with:
           repo_token: ${{ secrets.GITHUB_TOKEN }}
           file: release-assets/*
           tag: ${{ github.ref }}
+          prerelease: ${{ steps.version.outputs.prerelease }}
+          make_latest: ${{ steps.version.outputs.prerelease == 'false' }}
           overwrite: true
           file_glob: true

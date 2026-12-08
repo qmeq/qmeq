@@ -4,6 +4,8 @@ site_description: >-
   conventions.
 docs_dir: docs
 site_dir: site
+# Keep notebook pages beside their relative images and usable directly from disk.
+use_directory_urls: false
 
 theme:
   name: material

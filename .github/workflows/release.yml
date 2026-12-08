@@ -22,8 +22,7 @@ env:
   PREFIX_CHANNEL: ${{ inputs.channel || 'andmai/science' }}
 
 jobs:
-  # Pre-release tags (v1.2.0.dev2, v1.3.0rc1, ...) build linux-64 only; final
-  # tags additionally build linux-aarch64 and osx-arm64.
+  # Release candidates exercise the same platforms as final tags.
   resolve-matrix:
     name: Resolve build matrix
     runs-on: ubuntu-24.04
@@ -45,7 +44,7 @@ jobs:
           rest='{"runner":"ubuntu-24.04-arm","target":"linux-aarch64"},'
           rest="$rest"'{"runner":"macos-latest","target":"osx-arm64"}'
           if [ "$FULL" = "true" ] || { [ "${{ github.event_name }}" = "push" ] \
-              && ! printf '%s' "$REF" | grep -Eqi 'dev|rc|[ab][0-9]+$'; }; then
+              && ! printf '%s' "$REF" | grep -Eqi '(dev|[ab])[0-9]+$'; }; then
             echo "platforms=[$linux64,$rest]" >> "$GITHUB_OUTPUT"
           else
             echo "platforms=[$linux64]" >> "$GITHUB_OUTPUT"

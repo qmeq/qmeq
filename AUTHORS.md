@@ -43,11 +43,12 @@ publication, repository history, and merged forks.
 - **Florido Paganelli** contributed an installation-command correction to the
   original project history.
 
-## Current integration and maintenance
+## Integration and maintenance
 
-- **Andrea Maiani** maintains this repository,
-  [qmeq/qmeq](https://github.com/qmeq/qmeq), which integrates and modernizes
-  the histories above.
+- **Andrea Maiani** integrated the source histories and led the modernization
+  of QmeQ for 1.2. Version 1.2.0 is his final release as maintainer.
+- **Simon Wozny** is a QmeQ maintainer as well as the author of its
+  counting-statistics implementation.
 
 ## Examples and documentation
 
