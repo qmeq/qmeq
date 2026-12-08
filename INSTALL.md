@@ -25,7 +25,7 @@ documentation and whose results differ in the cases listed at the top of
   (the compiled backend needs a C compiler; see below):
 
   ```bash
-  $ pip install "qmeq @ git+https://github.com/qmeq/qmeq.git@v1.2.0rc1"
+  $ pip install "qmeq @ git+https://github.com/qmeq/qmeq.git@v1.2.0"
   ```
 
   A project that must reproduce its results should pin a tag like this rather

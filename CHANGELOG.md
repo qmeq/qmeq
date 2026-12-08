@@ -2,16 +2,15 @@
 
 ## [Unreleased]
 
-- Conda releases target Linux x86-64 and aarch64. On Apple Silicon, install
-  the compiled wheel from GitHub Releases or build from source for OpenMP.
-
-## [1.2.0rc1]
+## [1.2.0] - 2026-12-08
 
 ### Upgrading from 1.1
 
 - QmeQ requires Python 3.12 or newer. GitHub Releases provides wheels and a
-  source distribution. Compiled Conda packages use the `andmai/science`
-  channel. See the [installation guide](INSTALL.md).
+  source distribution. The `andmai/science` Conda channel provides compiled
+  packages for Linux x86-64 and aarch64. On Apple Silicon, install the
+  GitHub release wheel or build from source for OpenMP. See the
+  [installation guide](INSTALL.md).
 - Lindblad calculations, including electron–phonon models, require an explicit
   `principal_part`. To reproduce the 1.1 choice of kernel, keep the same
   `itype` and set `principal_part='omit'`. Use `'digamma'` or `'quad'` to
@@ -116,7 +115,7 @@
   * First order von Neumann (1vN)
   * Second order von Neumann (2vN)
 
-[unreleased]: https://github.com/qmeq/qmeq/compare/v1.2.0rc1...HEAD
-[1.2.0rc1]: https://github.com/qmeq/qmeq/compare/1.1...v1.2.0rc1
+[unreleased]: https://github.com/qmeq/qmeq/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/qmeq/qmeq/compare/1.1...v1.2.0
 [1.1]: https://github.com/gedaskir/qmeq/releases/tag/1.1
 [1.0]: https://github.com/gedaskir/qmeq/releases/tag/1.0
