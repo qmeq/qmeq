@@ -56,8 +56,7 @@ jobs:
           # runner's macOS release and newer. A serial build keeps the compiled
           # kernels and stays installable on older macOS; `prange` lowers to an
           # ordinary loop and results are unchanged to roundoff. Threaded macOS
-          # builds are available from the Conda packages or by building from
-          # source with QMEQ_OPENMP=on and a libomp installed.
+          # builds use the source distribution with QMEQ_OPENMP=on and libomp.
           CIBW_ENVIRONMENT_MACOS: "QMEQ_OPENMP=off"
           # Linux and Windows get OpenMP; make its absence a build failure
           # rather than a silent downgrade to a serial wheel.

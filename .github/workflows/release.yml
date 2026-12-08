@@ -29,23 +29,17 @@ jobs:
     outputs:
       platforms: ${{ steps.pick.outputs.platforms }}
     steps:
-      # Emit whole {runner, target} objects rather than a bare runner list with a
-      # static `include:`. An `include:` entry whose value conflicts with a matrix
-      # key cannot be merged into any combination, so Actions appends it as a new
-      # job carrying only that entry's keys -- which is how a linux-64-only
-      # pre-release still spawned aarch64 and macOS jobs, each with an empty
-      # python-version.
+      # Each platform is paired with every Python version in the build matrix.
       - id: pick
         env:
           FULL: ${{ inputs.full-matrix }}
           REF: ${{ github.ref_name }}
         run: |
           linux64='{"runner":"ubuntu-24.04","target":"linux-64"}'
-          rest='{"runner":"ubuntu-24.04-arm","target":"linux-aarch64"},'
-          rest="$rest"'{"runner":"macos-latest","target":"osx-arm64"}'
+          linux_arm='{"runner":"ubuntu-24.04-arm","target":"linux-aarch64"}'
           if [ "$FULL" = "true" ] || { [ "${{ github.event_name }}" = "push" ] \
               && ! printf '%s' "$REF" | grep -Eqi '(dev|[ab])[0-9]+$'; }; then
-            echo "platforms=[$linux64,$rest]" >> "$GITHUB_OUTPUT"
+            echo "platforms=[$linux64,$linux_arm]" >> "$GITHUB_OUTPUT"
           else
             echo "platforms=[$linux64]" >> "$GITHUB_OUTPUT"
           fi

@@ -7,7 +7,7 @@ documentation and whose results differ in the cases listed at the top of
 [CHANGELOG.md](CHANGELOG.md). Install it in one of these ways instead:
 
 * **Conda or pixi**, from the [prefix.dev][prefix] channel, with compiled,
-  OpenMP-enabled packages for Linux (x86-64, aarch64) and Apple Silicon macOS:
+  OpenMP-enabled packages for Linux x86-64 and aarch64:
 
   ```bash
   # In a pixi workspace with conda-forge enabled:
@@ -52,10 +52,9 @@ skip OpenMP outright. A serial build gives the same results, but the RTD and
 own, so on macOS you need `brew install libomp` (point `QMEQ_OPENMP_PREFIX` at
 it if it is installed somewhere unusual) to build with OpenMP.
 
-Note that the published macOS **wheels** are built serially, so that they stay
-installable on older macOS releases; the Conda packages are built with OpenMP.
-For threaded kernels on macOS, use the Conda package or build from source with
-`QMEQ_OPENMP=on`.
+On Apple Silicon, install the macOS wheel from the GitHub release. These
+wheels use serial compiled kernels to support older macOS releases. For
+threaded kernels, build from source with `libomp` and `QMEQ_OPENMP=on`.
 
 The tutorial and [examples][examples] are included in the `examples/` directory
 and are also rendered in the documentation. Running the notebooks requires

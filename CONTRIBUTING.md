@@ -221,8 +221,8 @@ Pushing the tag starts two workflows:
 - `release.yml` builds the Conda packages from `recipe/`, tests the installed
   packages, and publishes them to the prefix.dev channel `andmai/science`
   through trusted publishing. Development, alpha and beta tags build
-  `linux-64`. Release candidates and final tags also build `linux-aarch64`
-  and `osx-arm64`. A manual run with `full-matrix: true` builds all three.
+  `linux-64`. Release candidates and final tags also build `linux-aarch64`.
+  A manual run with `full-matrix: true` builds both Linux architectures.
 
 Before tagging the candidate, confirm that the `andmai/science` trusted
 publisher on prefix.dev names `qmeq/qmeq` and `.github/workflows/release.yml`.

@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Conda releases target Linux x86-64 and aarch64. On Apple Silicon, install
+  the compiled wheel from GitHub Releases or build from source for OpenMP.
+
 ## [1.2.0rc1]
 
 ### Upgrading from 1.1
@@ -63,7 +66,7 @@
 - `QMEQ_BACKEND=auto|python|cython` selects the backend.
   `qmeq.get_backend_status()` reports which implementation is active.
   Source builds support optional OpenMP. Apple Silicon wheels use serial
-  compiled kernels, and macOS Conda packages include OpenMP.
+  compiled kernels.
 - The Python RTD backend caches more special-function evaluations, and 2vN
   batches Hilbert transforms to reduce runtime.
 - Seven [tutorial notebooks](examples/README.md) cover sequential transport
